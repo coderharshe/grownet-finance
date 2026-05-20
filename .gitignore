@@ -46,18 +46,18 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# ─── Reference/scratchpad files (not needed in production repo) ───
-*.png
-*.json
-!package.json
-!package-lock.json
-!tsconfig.json
-!next.config.ts
-!postcss.config.mjs
-!eslint.config.mjs
+# ─── Scratchpad / dev-only scripts (not needed in production repo) ───
 scratch/
 test_fetch.js
 extract_and_download_assets.js
 main.css
 asset_mapping.json
 CLAUDE.md
+
+# ─── Root-level render snapshots (generated during development) ───
+*_rendered.json
+/*.png
+/*.json
+!package.json
+!package-lock.json
+!tsconfig.json

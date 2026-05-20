@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #009b35;
+  --color-primary-hover: #00802b;
+  --color-secondary: #ef8200;
+  --color-secondary-hover: #d67400;
+  --color-charcoal: #2a2a2a;
+  --color-mint: #e1fff5;
+  --color-obsidian: #131313;
+  --color-worksBg: #bcdfeb;
+  --color-glass-bg: rgba(255, 255, 255, 0.7);
+  --color-glass-border: rgba(255, 255, 255, 0.4);
+
+  --font-sans: 'Poppins', sans-serif;
+  --font-display: 'Cantora One', sans-serif;
+
+  /* Custom breakpoint for very small phones */
+  --breakpoint-xs: 480px;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #2a2a2a;
+  /* iOS safe area support */
+  --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ─── Base ─── */
+html {
+  /* Prevent layout shift from scrollbar */
+  scrollbar-gutter: stable;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  /* iOS momentum scrolling */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ─── Safe Area (notch/home-bar) ─── */
+.pb-safe {
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+
+/* ─── Scrollbar hide utility ─── */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── WCAG 2.1 AA Focus Styles ─── */
+:focus-visible {
+  outline: 2.5px solid #009b35;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Remove focus ring on mouse interaction for cleaner UI */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ─── Minimum Touch Target Enforcement ─── */
+button,
+a,
+[role="button"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* But allow smaller decorative / inline elements to override */
+.no-min-touch {
+  min-height: unset;
+  min-width: unset;
+}
+
+/* ─── Custom Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f4f5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #009b35;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00802b;
+}
+
+/* ─── Glassmorphism ─── */
+.glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.glass-dark {
+  background: rgba(19, 19, 19, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ─── Marquee Animation ─── */
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ─── Smooth Transitions ─── */
+.transition-premium {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Hero & Footer Gradients ─── */
+.hero-gradient {
+  background: linear-gradient(135deg, #e8fff2 0%, #f7fffe 40%, #ffffff 100%);
+}
+
+.footer-gradient {
+  background: linear-gradient(180deg, #1f1f1f 0%, #131313 100%);
+}
+
+/* ─── Range Input Styling ─── */
+input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #e4e4e7;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #009b35;
+  box-shadow: 0 0 0 3px rgba(0, 155, 53, 0.15);
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 0 5px rgba(0, 155, 53, 0.2);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #009b35;
+  border: none;
+  cursor: pointer;
+}
+
+/* ─── Reduced Motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-marquee {
+    animation: none;
+  }
+
+  .animate-ping {
+    animation: none;
+  }
+}
+
+/* ─── Skip to Content link (accessibility) ─── */
+.skip-to-content {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 9999;
+  padding: 8px 16px;
+  background: #009b35;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 0 0 8px 0;
+}
+
+.skip-to-content:focus {
+  left: 0;
+}
